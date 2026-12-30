@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Events</title>
+    <style>
+        #form{
+            width:300px;
+            margin: 100px auto 0 auto;
+            border: 2px solid black;
+            border-radius: 15px;
+            padding:25px;
+            background-color: pink;
+            box-shadow: -3px 3px 1px rgb(182, 182, 182);
+            align-items: center;
+        }
+        #input{
+            width: 300px;
+            height: 20px;
+            border: 1px solid black;
+            border-radius: 10px;
+            background-color: rgb(248, 247, 246);
+            box-shadow: inset -3px 3px 1px rgb(182, 181, 181);
+        }
+        body{
+            background-color: rgb(194, 233, 230);
+        }
+    </style>
+</head>
+<body>
+    <div id="form">
+        <h1 id="h1">Keyboard Events</h1>
+            <p>Keydown</p>
+            <input type="text" id="input" onkeydown="document.getElementById('form').style.background=this.value">
+            <p>Keyup</p>
+            <input type="text" id="input" onkeyup="document.getElementById('form').style.background=this.value">
+            <p>Keypress</p>
+            <input type="text" id="input" onkeypress="document.getElementById('form').style.background=this.value">
+    </div>
+</body>
+</html>
+let currentQuestion = 0;
+let score = 0;
+const questionElement = document.getElementById("question");
+const optionButtons = document.querySelectorAll(".option");
+const nextButton = document.getElementById("next-btn");
+const scoreElement = document.getElementById("score");
+
+function showQuestion() {
+
+    let question = questions[currentQuestion];
+
+    questionElement.innerText = question.question;
+
+    optionButtons.forEach((button, index) => {
+        button.innerText = question.options[index];
+        button.disabled = false;
+        button.style.backgroundColor = "";
+    });
+
+    scoreElement.innerText = "";
+}
+optionButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        let selectedAnswer = button.innerText;
+        let correctAnswer = questions[currentQuestion].answer;
+
+        if (selectedAnswer === correctAnswer) {
+            score++;
+            button.style.backgroundColor = "lightgreen";
+        }
+        else {
+            button.style.backgroundColor = "lightcoral";
+        }
+
+        optionButtons.forEach((btn) => {
+            btn.disabled = true;
+        });
+    });
+
+});
